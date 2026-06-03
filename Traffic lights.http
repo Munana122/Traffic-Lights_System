@@ -1,0 +1,6 @@
+@Traffic_lights_HostAddress = http://localhost:5276
+
+GET {{Traffic_lights_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

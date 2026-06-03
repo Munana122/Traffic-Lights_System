@@ -1,0 +1,6 @@
+.vs/
+*.user
+*.suo
+*.vsidx
+[Bb]in/
+[Oo]bj/
