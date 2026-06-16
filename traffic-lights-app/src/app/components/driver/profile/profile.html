@@ -1,0 +1,81 @@
+<!-- profile.html -->
+<app-navbar></app-navbar>
+
+<div class="profile-page">
+
+  <!-- Avatar -->
+  <div class="avatar-section">
+    <div class="avatar">{{ initials() }}</div>
+    <h2>{{ driver.fullName }}</h2>
+    <p class="plate-badge">🚗 {{ driver.vehiclePlate }}</p>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert success" *ngIf="successMessage">✓ {{ successMessage }}</div>
+  <div class="alert error"   *ngIf="errorMessage">⚠ {{ errorMessage }}</div>
+
+  <!-- View mode -->
+  <div class="info-card" *ngIf="!editing">
+    <div class="info-row">
+      <span class="info-label">Full name</span>
+      <span class="info-value">{{ driver.fullName }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">License number</span>
+      <span class="info-value">{{ driver.licenseNumber }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Vehicle plate</span>
+      <span class="info-value">{{ driver.vehiclePlate }}</span>
+    </div>
+    <div class="info-row">
+      <span class="info-label">Phone</span>
+      <span class="info-value">{{ driver.phone || '—' }}</span>
+    </div>
+    <button class="btn-edit" (click)="startEdit()">✏ Edit Profile</button>
+  </div>
+
+  <!-- Edit mode -->
+  <div class="info-card" *ngIf="editing">
+    <div class="form-group">
+      <label>Full name</label>
+      <input type="text" [(ngModel)]="dto.fullName" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Vehicle plate</label>
+      <input type="text" [(ngModel)]="dto.vehiclePlate" class="form-control" />
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="tel" [(ngModel)]="dto.phone" class="form-control"
+             placeholder="+250 788 000 000" />
+    </div>
+    <div class="edit-actions">
+      <button class="btn-save"   (click)="saveChanges()" [disabled]="loading">
+        {{ loading ? 'Saving...' : '💾 Save changes' }}
+      </button>
+      <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Delete account -->
+  <div class="danger-zone">
+    <h3>Danger zone</h3>
+
+    <div *ngIf="!deleteConfirm">
+      <p>Permanently remove your driver account from the system.</p>
+      <button class="btn-delete" (click)="confirmDelete()">🗑 Delete account</button>
+    </div>
+
+    <div class="confirm-box" *ngIf="deleteConfirm">
+      <p>Are you sure? This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-confirm-delete" (click)="deleteAccount()" [disabled]="loading">
+          {{ loading ? 'Deleting...' : 'Yes, delete' }}
+        </button>
+        <button class="btn-cancel" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

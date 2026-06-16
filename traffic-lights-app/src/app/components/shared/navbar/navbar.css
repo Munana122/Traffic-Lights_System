@@ -1,0 +1,46 @@
+/* navbar.css */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1e2e;
+  padding: 0 20px;
+  height: 56px;
+  border-bottom: 1px solid #2a2a3e;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-brand      { display: flex; align-items: center; gap: 8px; }
+.nav-logo       { font-size: 1.3rem; }
+.nav-title      { color: #fff; font-weight: 600; font-size: 0.95rem; }
+
+.nav-links      { display: flex; gap: 4px; }
+.nav-link {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 8px;
+  color: #aaa; text-decoration: none; font-size: 0.88rem;
+  transition: all 0.2s; position: relative;
+}
+.nav-link:hover  { background: #2a2a3e; color: #fff; }
+.nav-link.active { background: rgba(233,69,96,0.15); color: #e94560; }
+.nav-icon        { font-size: 1rem; }
+
+.badge {
+  background: #e94560; color: #fff;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 1px 6px; border-radius: 10px;
+  min-width: 18px; text-align: center;
+}
+
+.nav-right      { display: flex; align-items: center; gap: 12px; }
+.nav-driver     { color: #aaa; font-size: 0.85rem; }
+
+.btn-logout {
+  padding: 5px 12px; border-radius: 6px;
+  background: transparent; border: 1px solid #e94560;
+  color: #e94560; cursor: pointer; font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.btn-logout:hover { background: #e94560; color: #fff; }

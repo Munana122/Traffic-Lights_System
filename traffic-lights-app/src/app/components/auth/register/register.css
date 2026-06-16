@@ -1,0 +1,75 @@
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+.auth-wrapper {
+  align-items: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+.form-group        { 
+  margin-bottom: 18px;
+ }
+
+.form-group label  { 
+  display: block; color: #aaa; margin-bottom: 6px; font-size: 0.85rem;}
+
+
+
+.auth-card {
+  background: #1e1e2e;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.auth-header {
+  background: linear-gradient(135deg, #e94560, #c62a47);
+  padding: 32px;
+  text-align: center;
+  color: white;
+}
+
+.logo { font-size: 3rem; margin-bottom: 8px; }
+
+.auth-header h1 { font-size: 1.6rem; margin: 0; font-weight: 700; }
+.auth-header p  { margin: 4px 0 0; opacity: 0.85; font-size: 0.9rem; }
+
+.auth-body { padding: 32px; }
+.auth-body h2 { color: #fff; margin-bottom: 24px; font-size: 1.3rem; }
+
+.form-group        { margin-bottom: 18px; }
+.form-group label  { display: block; color: #aaa; margin-bottom: 6px; font-size: 0.85rem; }
+.form-group .form-control {
+  width: 100%; padding: 12px 14px; border-radius: 8px;
+  background: #2a2a3e; border: 1px solid #3a3a5e;
+  color: #fff; font-size: 0.95rem; outline: none;
+  transition: border-color 0.2s;
+}
+.form-control:focus { border-color: #e94560; }
+
+.btn-primary {
+  width: 100%; padding: 13px; border-radius: 8px;
+  background: #e94560; border: none; color: #fff;
+  font-size: 1rem; font-weight: bold; cursor: pointer;
+  margin-top: 8px; transition: opacity 0.2s;
+}
+.btn-primary:hover    { opacity: 0.9; }
+.btn-primary:disabled { background: #555; cursor: not-allowed; }
+
+.alert-error {
+  background: rgba(233,69,96,0.15); border: 1px solid #e94560;
+  color: #e94560; padding: 10px 14px; border-radius: 8px;
+  margin-bottom: 16px; font-size: 0.9rem;
+}
+
+.auth-footer      { text-align: center; color: #888; margin-top: 20px; font-size: 0.9rem; }
+.auth-footer a    { color: #e94560; text-decoration: none; font-weight: 600; }

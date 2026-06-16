@@ -1,0 +1,90 @@
+/* driver-map.component.css */
+.map-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #111;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e1e2e;
+  padding: 12px 20px;
+  border-bottom: 1px solid #2a2a3e;
+  flex-shrink: 0;
+}
+
+.nav-left  { display: flex; align-items: center; gap: 10px; }
+.nav-logo  { font-size: 1.5rem; }
+.nav-title { color: #fff; font-weight: 600; font-size: 1rem; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-driver { color: #aaa; font-size: 0.9rem; }
+
+.btn-logout {
+  padding: 6px 14px; border-radius: 6px;
+  background: transparent; border: 1px solid #e94560;
+  color: #e94560; cursor: pointer; font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.btn-logout:hover { background: #e94560; color: #fff; }
+
+.search-panel {
+  background: #1e1e2e;
+  padding: 14px 20px;
+  border-bottom: 1px solid #2a2a3e;
+  flex-shrink: 0;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.input-group       { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 180px; }
+.input-group label { color: #aaa; font-size: 0.8rem; }
+.form-control {
+  padding: 10px 12px; border-radius: 8px;
+  background: #2a2a3e; border: 1px solid #3a3a5e;
+  color: #fff; font-size: 0.9rem; outline: none;
+}
+.form-control:focus { border-color: #e94560; }
+
+.btn-find {
+  padding: 10px 20px; border-radius: 8px;
+  background: #e94560; border: none;
+  color: #fff; font-weight: bold; cursor: pointer;
+  white-space: nowrap; transition: opacity 0.2s;
+  height: 40px;
+}
+.btn-find:hover    { opacity: 0.9; }
+.btn-find:disabled { background: #444; cursor: not-allowed; }
+
+.alert-error {
+  color: #e94560; font-size: 0.85rem; margin-top: 8px;
+}
+
+#map { flex: 1; z-index: 1; }
+
+.legend {
+  position: absolute;
+  bottom: 30px; right: 16px;
+  background: rgba(30,30,46,0.92);
+  border-radius: 10px; padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+  z-index: 1000;
+}
+
+.legend-item { display: flex; align-items: center; gap: 8px; color: #ddd; font-size: 0.8rem; }
+
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%; flex-shrink: 0;
+}
+.dot.green  { background: #4be874; }
+.dot.yellow { background: #f5c542; }
+.dot.red    { background: #e84b4b; }
+.dot.blue   { background: #2196F3; }

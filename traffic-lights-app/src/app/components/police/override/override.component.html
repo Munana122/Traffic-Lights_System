@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<div class="police-container">
+  <div class="override-card">
+    <div class="card-header">
+      <div class="header-icon">👮‍♂️</div>
+      <div>
+        <h2>Traffic Node Manual Takeover</h2>
+        <p>Override automated traffic lighting matrices with real-time physical officer dominance lines.</p>
+      </div>
+    </div>
+
+    <div *ngIf="successMessage" class="banner success-banner">
+      ✓ {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="banner error-banner">
+      ⚠️ {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="submitOverride()" #overrideForm="ngForm">
+      
+      <div class="form-group">
+        <label class="input-label">Select Target Intersection</label>
+        <div class="select-wrapper">
+          <select [(ngModel)]="selectedIntersectionId" name="intersection" class="form-input" required>
+            <option value="" disabled selected>-- Choose an active Kigali junction --</option>
+            <option *ngFor="let node of intersections" [value]="node.id">
+              {{ node.name }} ({{ node.district || 'Kigali' }}) 
+              <span *ngIf="node.isPoliceControlled">— [ALREADY OVERRIDDEN]</span>
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="input-label">Takeover Window (How long?)</label>
+        <div class="range-container">
+          <input type="range" [(ngModel)]="overrideDuration" name="duration" min="5" max="120" step="5" class="range-slider" />
+          <div class="range-output">
+            <strong>{{ overrideDuration }}</strong> minutes
+          </div>
+        </div>
+        <small class="input-hint">The node will safely switch back to its machine-learning automated cycles automatically after this time window lapses.</small>
+      </div>
+
+      <div class="form-group">
+        <label class="input-label">Reason for Control Intervention</label>
+        <div class="radio-grid">
+          <label *ngFor="let reason of predefinedReasons" class="radio-tile">
+            <input type="radio" [(ngModel)]="overrideReason" name="reasonGroup" [value]="reason" />
+            <span>{{ reason }}</span>
+          </label>
+          <label class="radio-tile">
+            <input type="radio" [(ngModel)]="overrideReason" name="reasonGroup" value="Other" />
+            <span>Other Reason...</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group slide-down" *ngIf="overrideReason === 'Other'">
+        <label class="input-label">Specify Custom Reason</label>
+        <textarea [(ngModel)]="customReason" name="customReasonText" class="form-input text-area" placeholder="Provide incident details or tactical control logs..." rows="3"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading" class="btn-override-submit">
+          <span *ngIf="!loading">⚡ Force Manual Override Control Line</span>
+          <span *ngIf="loading" class="spinner"></span>
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

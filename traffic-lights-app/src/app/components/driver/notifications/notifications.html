@@ -1,0 +1,55 @@
+<!-- notifications.html -->
+<app-navbar></app-navbar>
+
+<div class="notif-page">
+  <div class="notif-header">
+    <div>
+      <h2>Notifications</h2>
+      <p *ngIf="unreadCount() > 0">{{ unreadCount() }} unread alert(s)</p>
+      <p *ngIf="unreadCount() === 0" class="all-read">All caught up ✓</p>
+    </div>
+    <button class="btn-mark-all"
+            *ngIf="unreadCount() > 0"
+            (click)="markAllRead()">
+      Mark all read
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div class="state-box" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading alerts...</p>
+  </div>
+
+  <!-- Error -->
+  <div class="state-box error" *ngIf="error">⚠ {{ error }}</div>
+
+  <!-- Empty -->
+  <div class="state-box" *ngIf="!loading && !error && items.length === 0">
+    <p style="font-size:2rem;">🔔</p>
+    <p>No notifications yet.</p>
+    <p class="sub">You will be alerted when traffic changes on your route.</p>
+  </div>
+
+  <!-- List -->
+  <div class="notif-list" *ngIf="!loading && items.length > 0">
+    <div class="notif-card"
+         *ngFor="let n of items"
+         [class.unread]="!n.isRead"
+         (click)="markRead(n)">
+
+      <div class="notif-icon">{{ iconOf(n.message) }}</div>
+
+      <div class="notif-body">
+        <p class="notif-location">{{ n.intersectionName }}</p>
+        <p class="notif-message">{{ n.message }}</p>
+        <p class="notif-time">{{ timeAgo(n.sentAt) }}</p>
+      </div>
+
+      <div class="notif-status">
+        <span class="unread-dot" *ngIf="!n.isRead"></span>
+        <span class="read-tick"  *ngIf="n.isRead">✓</span>
+      </div>
+    </div>
+  </div>
+</div>

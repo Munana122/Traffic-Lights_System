@@ -1,0 +1,77 @@
+<div class="dashboard-wrapper">
+  <aside class="traffic-sidebar">
+    <div class="sidebar-header">
+      <h3>Live Intersections</h3>
+      <span class="pulse-indicator" title="Connected to live monitoring service">Live</span>
+    </div>
+
+    <div class="intersection-list">
+      <div class="intersection-card status-red">
+        <div class="card-main">
+          <span class="light-icon">🔴</span>
+          <div class="details">
+            <h4>KN 4 Ave / Place de l'Unité</h4>
+            <p>Heavy Congestion</p>
+          </div>
+        </div>
+        <div class="countdown-badge">32s</div>
+      </div>
+
+      <div class="intersection-card status-green">
+        <div class="card-main">
+          <span class="light-icon">🟢</span>
+          <div class="details">
+            <h4>KG 11 Ave / Kimironko Rd</h4>
+            <p>Flowing Smoothly</p>
+          </div>
+        </div>
+        <div class="countdown-badge">14s</div>
+      </div>
+
+      <div class="intersection-card status-yellow">
+        <div class="card-main">
+          <span class="light-icon">🟡</span>
+          <div class="details">
+            <h4>KN 7 Rd / Nyabugogo Flyover</h4>
+            <p>Moderate Queueing</p>
+          </div>
+        </div>
+        <div class="countdown-badge">05s</div>
+      </div>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="btn-secondary-action">🔄 Refresh Node Status</button>
+    </div>
+  </aside>
+
+  <main class="map-viewport-container">
+    <div class="map-mock-canvas">
+      <div class="map-grid-lines"></div>
+      
+      <div class="map-marker vehicle-marker" style="top: 45%; left: 40%;">
+        <span class="marker-bubble">🚗 My Vehicle</span>
+      </div>
+      
+      <div class="map-marker traffic-node-marker red-node" style="top: 35%; left: 55%;">
+        <span class="marker-pulse"></span>
+        <span class="marker-bubble">🚦 KN 4 Ave (Red)</span>
+      </div>
+
+      <div class="map-marker traffic-node-marker green-node" style="top: 60%; left: 30%;">
+        <span class="marker-pulse"></span>
+        <span class="marker-bubble">🚦 KG 11 Ave (Green)</span>
+      </div>
+
+      <div class="map-controls">
+        <button title="Zoom In">+</button>
+        <button title="Zoom Out">−</button>
+        <button title="Recenter Near Me">📍</button>
+      </div>
+
+      <div class="map-attribution">
+        Map Engine Active (Kigali Grid Context)
+      </div>
+    </div>
+  </main>
+</div>

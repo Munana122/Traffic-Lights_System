@@ -1,0 +1,259 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  height: calc(100vh - 70px); /* Adjusts below your application navbar height */
+  background-color: #f7fafc;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ================= SIDEBAR LAYOUT ================= */
+.traffic-sidebar {
+  width: 380px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
+  z-index: 10;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1a202c;
+  font-weight: 600;
+}
+
+.pulse-indicator {
+  background: #e6fffa;
+  color: #319795;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pulse-indicator::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #319795;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(49, 151, 149, 0.4);
+  animation: pulse-ring 1.5s infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(49, 151, 149, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(49, 151, 149, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(49, 151, 149, 0); }
+}
+
+.intersection-list {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.intersection-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.intersection-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.light-icon {
+  font-size: 1.5rem;
+}
+
+.details h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  color: #2d3748;
+  font-weight: 600;
+}
+
+.details p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #718096;
+}
+
+.countdown-badge {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3748;
+  background: #edf2f7;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+/* Color Status Overrides */
+.status-red { border-left: 4px solid #e53e3e; }
+.status-green { border-left: 4px solid #38a169; }
+.status-yellow { border-left: 4px solid #dd6b20; }
+
+.sidebar-actions {
+  padding: 15px 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-secondary-action {
+  width: 100%;
+  padding: 12px;
+  background: #edf2f7;
+  color: #4a5568;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-secondary-action:hover {
+  background: #e2e8f0;
+}
+
+/* ================= MAP CANVAS OVERLAY ================= */
+.map-viewport-container {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+.map-mock-canvas {
+  width: 100%;
+  height: 100%;
+  background-color: #e5e9f0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Simulated grid background representing vector roadmap tiles */
+.map-grid-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Map Pins */
+.map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.marker-bubble {
+  background: #1a202c;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  white-space: nowrap;
+}
+
+/* Pulsing Node Rings */
+.marker-pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+
+.red-node .marker-pulse {
+  background: #e53e3e;
+  box-shadow: 0 0 0 6px rgba(229, 62, 62, 0.3);
+}
+
+.green-node .marker-pulse {
+  background: #38a169;
+  box-shadow: 0 0 0 6px rgba(56, 161, 105, 0.3);
+}
+
+/* Map UI Controls Floating Blocks */
+.map-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-controls button {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2d3748;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-controls button:hover {
+  background: #f7fafc;
+}
+
+.map-attribution {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: #718096;
+}

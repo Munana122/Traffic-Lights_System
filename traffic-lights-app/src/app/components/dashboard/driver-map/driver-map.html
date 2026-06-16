@@ -1,0 +1,57 @@
+<!-- driver-map.component.html -->
+<div class="map-wrapper">
+
+  <!-- Top navbar -->
+  <div class="navbar">
+    <div class="nav-left">
+      <span class="nav-logo">🚦</span>
+      <span class="nav-title">Traffic Lights — Kigali</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-driver">👤 {{ driverName }}</span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- Search panel -->
+  <div class="search-panel">
+
+    <div class="input-row">
+      <div class="input-group">
+        <label>📍 Starting from</label>
+        <input type="text" [(ngModel)]="startLocation"
+               placeholder="Your location (auto-detected)"
+               class="form-control" readonly />
+      </div>
+
+      <div class="input-group">
+        <label>🏁 Destination</label>
+        <input type="text" [(ngModel)]="destination"
+               placeholder="e.g. Kimironko, Remera, CBD..."
+               class="form-control"
+               (keyup.enter)="findRoute()" />
+      </div>
+
+      <button class="btn-find" (click)="findRoute()" [disabled]="loading">
+        {{ loading ? '⏳ Loading...' : '🔍 Find Route' }}
+      </button>
+    </div>
+
+    <div class="alert-error" *ngIf="errorMessage">
+      ⚠ {{ errorMessage }}
+    </div>
+
+  </div>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><span class="dot green"></span> Green</div>
+    <div class="legend-item"><span class="dot yellow"></span> Yellow / Police</div>
+    <div class="legend-item"><span class="dot red"></span> Red</div>
+    <div class="legend-item"><span class="dot blue"></span> You</div>
+  </div>
+
+</div>

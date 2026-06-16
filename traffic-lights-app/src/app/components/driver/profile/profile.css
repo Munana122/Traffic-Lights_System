@@ -1,0 +1,89 @@
+/* profile.css */
+.profile-page {
+  max-width: 520px; margin: 0 auto;
+  padding: 24px 16px; min-height: calc(100vh - 56px);
+  background: #111;
+}
+
+.avatar-section { text-align: center; margin-bottom: 24px; }
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: #e94560; color: #fff; font-size: 1.6rem;
+  font-weight: 700; display: flex; align-items: center;
+  justify-content: center; margin: 0 auto 12px;
+}
+.avatar-section h2  { color: #fff; font-size: 1.2rem; margin: 0 0 6px; }
+.plate-badge        { color: #aaa; font-size: 0.88rem; margin: 0; }
+
+.alert {
+  border-radius: 8px; padding: 10px 14px;
+  margin-bottom: 14px; font-size: 0.88rem;
+}
+.alert.success { background: rgba(75,232,116,0.1); color: #4be874; border: 1px solid #4be874; }
+.alert.error   { background: rgba(233,69,96,0.1);  color: #e94560; border: 1px solid #e94560; }
+
+.info-card {
+  background: #1e1e2e; border-radius: 14px; padding: 20px;
+  border: 1px solid #2a2a3e; margin-bottom: 20px;
+}
+.info-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid #2a2a3e;
+}
+.info-row:last-of-type { border-bottom: none; }
+.info-label { color: #888; font-size: 0.85rem; }
+.info-value { color: #fff; font-size: 0.88rem; font-weight: 500; }
+
+.btn-edit {
+  width: 100%; margin-top: 16px; padding: 10px;
+  border-radius: 8px; background: transparent;
+  border: 1px solid #3a3a5e; color: #aaa;
+  cursor: pointer; font-size: 0.88rem; transition: all 0.2s;
+}
+.btn-edit:hover { border-color: #e94560; color: #e94560; }
+
+.form-group        { margin-bottom: 14px; }
+.form-group label  { display: block; color: #aaa; font-size: 0.82rem; margin-bottom: 5px; }
+.form-control {
+  width: 100%; padding: 9px 12px; border-radius: 8px;
+  background: #2a2a3e; border: 1px solid #3a3a5e;
+  color: #fff; font-size: 0.88rem; outline: none;
+}
+.form-control:focus { border-color: #e94560; }
+
+.edit-actions { display: flex; gap: 10px; margin-top: 16px; }
+.btn-save {
+  flex: 1; padding: 10px; border-radius: 8px;
+  background: #e94560; border: none; color: #fff;
+  font-weight: bold; cursor: pointer; font-size: 0.88rem;
+}
+.btn-save:disabled { background: #444; cursor: not-allowed; }
+.btn-cancel {
+  flex: 1; padding: 10px; border-radius: 8px;
+  background: transparent; border: 1px solid #3a3a5e;
+  color: #aaa; cursor: pointer; font-size: 0.88rem;
+}
+
+.danger-zone {
+  background: rgba(233,69,96,0.05); border: 1px solid rgba(233,69,96,0.3);
+  border-radius: 14px; padding: 20px;
+}
+.danger-zone h3 { color: #e94560; font-size: 0.95rem; margin: 0 0 10px; }
+.danger-zone p  { color: #aaa; font-size: 0.85rem; margin: 0 0 14px; }
+
+.btn-delete {
+  padding: 9px 18px; border-radius: 8px;
+  background: transparent; border: 1px solid #e94560;
+  color: #e94560; cursor: pointer; font-size: 0.85rem;
+}
+.btn-delete:hover { background: #e94560; color: #fff; }
+
+.confirm-box { background: #2a1a1a; border-radius: 10px; padding: 14px; }
+.confirm-box p { color: #fff; font-size: 0.88rem; margin: 0 0 12px; }
+.confirm-actions { display: flex; gap: 10px; }
+.btn-confirm-delete {
+  flex: 1; padding: 9px; border-radius: 8px;
+  background: #e94560; border: none; color: #fff;
+  font-weight: bold; cursor: pointer; font-size: 0.85rem;
+}
+.btn-confirm-delete:disabled { background: #444; }
